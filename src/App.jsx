@@ -42,14 +42,9 @@ export default function App() {
 
         <Destinations />
 
-        <Packages
-          onBookPackage={(pkg) =>
-            sendToEnquiry({
-              service: pkg.id,
-              message: `I am interested in the ${pkg.title} (${pkg.duration}) starting at ${pkg.price} ${pkg.priceNote}. Please share the itinerary and availability.`,
-            })
-          }
-        />
+        {/* Only the package id is sent — EnquirySection writes the
+            enquiry message itself so no price ever reaches the form. */}
+        <Packages onBookPackage={(pkg) => sendToEnquiry({ service: pkg.id })} />
 
         <Fleet onEnquire={sendToEnquiry} />
 

@@ -32,6 +32,14 @@ const SERVICES = [
 /** Every package also appears as an option (kept in sync with Packages.jsx) */
 const PACKAGE_OPTIONS = PACKAGES.map((pkg) => ({ value: pkg.id, label: pkg.title }))
 
+/**
+ * Default enquiry message for a package — written by this component
+ * (never by App.jsx) so prices can never leak into the form.
+ */
+function packageMessage(pkg) {
+  return `I am interested in the ${pkg.title} (${pkg.duration}). Please share the itinerary and availability.`
+}
+
 const EMPTY_FORM = {
   name: '',
   phone: '',
@@ -61,6 +69,8 @@ export default function EnquirySection({ prefill }) {
   const [submitting, setSubmitting] = useState(false)
   const [sent, setSent] = useState(false)
   const nameRef = useRef(null)
+  /** Last package message this component auto-wrote (null = none / user owns the text) */
+  const autoMsgRef = useRef(null)
 
   const update = (name, value) => {
     setForm((prev) => ({ ...prev, [name]: value }))
@@ -77,11 +87,45 @@ export default function EnquirySection({ prefill }) {
     if (!prefill) return undefined
     setSent(false)
     setErrors({})
-    setForm((prev) => ({ ...prev, ...prefill }))
+    const { _ts, ...values } = prefill
+    // A package prefill ("Book Package") carries no message — write a
+    // price-free one here. Messages from the booking bar / fleet cards
+    // are kept exactly as they were sent.
+    const pkg = values.message ? null : PACKAGES.find((p) => p.id === values.service)
+    if (pkg) {
+      values.message = packageMessage(pkg)
+      autoMsgRef.current = values.message
+    }
+    setForm((prev) => ({ ...prev, ...values }))
     scrollToId('contact')
     const timer = setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 850)
     return () => clearTimeout(timer)
   }, [prefill])
+
+  /**
+   * Changing the dropdown keeps the message in step:
+   *  - pick a package → refresh the message, unless the visitor
+   *    typed their own text (which is never overwritten);
+   *  - pick a non-package service → drop our stale package message.
+   */
+  const handleServiceChange = (value) => {
+    const pkg = PACKAGES.find((p) => p.id === value)
+    const auto = autoMsgRef.current
+    const messageIsOurs = form.message === '' || (auto !== null && form.message === auto)
+
+    if (pkg && messageIsOurs) {
+      const text = packageMessage(pkg)
+      autoMsgRef.current = text
+      update('service', value)
+      setForm((prev) => ({ ...prev, message: text }))
+    } else if (!pkg && auto !== null && form.message === auto) {
+      autoMsgRef.current = null
+      update('service', value)
+      setForm((prev) => ({ ...prev, message: '' }))
+    } else {
+      update('service', value)
+    }
+  }
 
   /* ---------- validation ---------- */
   function validate() {
@@ -319,7 +363,7 @@ export default function EnquirySection({ prefill }) {
                   id="en-service"
                   className={inputClass('service')}
                   value={form.service}
-                  onChange={(event) => update('service', event.target.value)}
+                  onChange={(event) => handleServiceChange(event.target.value)}
                 >
                   <option value="">Select service or package</option>
                   <optgroup label="Services">
