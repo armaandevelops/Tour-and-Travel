@@ -4,7 +4,9 @@
  * Order of the sections:
  *   Navbar → Hero (+ booking search bar) → Destinations →
  *   Packages → Fleet → Services → Why Choose Us →
- *   Testimonials → Enquiry → Footer
+ *   Enquiry → Footer
+ *   (Customer reviews are on hold — see the commented-out
+ *    <Testimonials /> below for how to re-enable them.)
  *
  * App also owns the `prefill` state that lets any section
  * (booking bar, package cards, fleet cards) pre-fill the enquiry
@@ -19,7 +21,11 @@ import Packages from './components/Packages'
 import Fleet from './components/Fleet'
 import Services from './components/Services'
 import WhyChooseUs from './components/WhyChooseUs'
-import Testimonials from './components/Testimonials'
+/* TESTIMONIALS ON HOLD — the section still lives, untouched, in
+   components/Testimonials.jsx. To publish real reviews later:
+   uncomment the import below AND the <Testimonials /> block further
+   down (between WhyChooseUs and EnquirySection), then refresh. */
+// import Testimonials from './components/Testimonials'
 import EnquirySection from './components/EnquirySection'
 import Footer from './components/Footer'
 
@@ -50,7 +56,11 @@ export default function App() {
 
         <Services />
         <WhyChooseUs />
-        <Testimonials />
+
+        {/* TESTIMONIALS ON HOLD — uncomment the line below to show the
+            customer reviews section again: */}
+        {/* <Testimonials /> */}
+
         <EnquirySection prefill={prefill} />
       </main>
 
