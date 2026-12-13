@@ -10,13 +10,13 @@
  *   • point its import below at a different file.
  * Nothing else in the code needs to change.
  *
- * Current mapping (17 files, all in use):
+ * Current mapping (17 pictures in use; fleet4.jpg is a spare):
  *   hero            → mountains for hero section.jpg
  *   destinations    → manali1, shimla 1, amritsar, goa,
  *                     dharamshala, kasol, rishikesh, udaipur
  *   packages        → manali1 + shimla 2 + amritsar (reused)
  *                     + mountains extra (Himachal circuit)
- *   fleet           → fleet4 (sedan), suv, fleet 3 (innova),
+ *   fleet           → sedan (sedan.jpeg), suv, fleet 3 (innova),
  *                     tempo traveller final
  *   why choose us   → fleet2
  *   enquiry banner  → tempo traveller
@@ -32,9 +32,9 @@ import kasol from '../assets/kasol.jpg'
 import rishikesh from '../assets/rishikesh.jpg'
 import udaipur from '../assets/udaipur.jpg'
 import himachal from '../assets/mountains extra.jpg'
-import sedan from '../assets/fleet4.jpg'
+import sedan from '../assets/sedan.jpeg'
 import suv from '../assets/suv.jpg'
-import innova from '../assets/fleet 3.jpg'
+import innova from '../assets/suv.jpg'
 import tempoTraveller from '../assets/tempo traveller final.jpg'
 import whyChooseUs from '../assets/fleet2.jpg'
 import enquiryBanner from '../assets/tempo traveller.jpg'
