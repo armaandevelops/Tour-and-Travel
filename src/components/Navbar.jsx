@@ -25,7 +25,8 @@ export default function Navbar() {
   const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
 
-  /* Highlight the link of the section currently in view + add a shadow once scrolled */
+  /* Classic navbar: transparent at the very top, then a solid
+     (blurred) bar once the page is scrolled + active-link highlight */
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 10)
@@ -49,8 +50,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-surface/95 backdrop-blur-md transition-shadow ${
-        scrolled ? 'border-line shadow-[0_10px_30px_-24px_rgba(18,26,29,0.6)]' : 'border-line/60'
+      className={`sticky top-0 z-50 border-b transition duration-300 ${
+        scrolled
+          ? 'border-line bg-surface/95 shadow-[0_10px_30px_-24px_rgba(18,26,29,0.6)] backdrop-blur-md'
+          : 'border-transparent bg-transparent'
       }`}
     >
       <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[70px]">

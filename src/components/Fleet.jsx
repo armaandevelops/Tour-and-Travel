@@ -7,6 +7,7 @@
  */
 import { ArrowRight } from 'lucide-react'
 import { SectionEyebrow } from './ui'
+import { IMG } from '../images'
 
 /* ---------- editable content (vehicles + images) ---------- */
 const VEHICLES = [
@@ -14,29 +15,28 @@ const VEHICLES = [
     id: 'sedan',
     name: 'Sedan',
     seats: '(4 Seater)',
-    image: 'https://images.unsplash.com/photo-1594200921738-cfbb5e7b9dce?auto=format&fit=crop&w=800&q=80',
+    image: IMG.sedan,
     note: 'Dzire / Etios class',
   },
   {
     id: 'suv',
     name: 'SUV',
     seats: '(6 Seater)',
-    image: 'https://images.unsplash.com/photo-1719970680701-9c9f5c3ff8b0?auto=format&fit=crop&w=800&q=80',
+    image: IMG.suv,
     note: 'Comfort for hill roads',
   },
   {
     id: 'innova',
     name: 'Innova',
     seats: '(7 Seater)',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Toyota_Innova_KUN40_FL2_2.5_V_Pearl_White.jpg/1280px-Toyota_Innova_KUN40_FL2_2.5_V_Pearl_White.jpg',
+    image: IMG.innova,
     note: 'Family favourite',
   },
   {
     id: 'tempo-traveller',
     name: 'Tempo Traveller',
     seats: '(12-17 Seater)',
-    image: 'https://images.unsplash.com/photo-1776521906834-45551a2004ac?auto=format&fit=crop&w=800&q=80',
+    image: IMG.tempoTraveller,
     note: 'Group tours & weddings',
   },
 ]

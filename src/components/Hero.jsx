@@ -11,10 +11,10 @@
  */
 import { ArrowRight } from 'lucide-react'
 import { scrollToId } from './ui'
+import { IMG } from '../images'
 
 /* ---------- editable content ---------- */
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1784240256663-f53a45989d1c?auto=format&fit=crop&w=1920&q=80'
+const HERO_IMAGE = IMG.hero
 const EYEBROW = 'Travel • Explore • Discover'
 const HEADLINE_TOP = 'Your Journey,'
 const HEADLINE_ACCENT = 'Commitment.'
@@ -25,18 +25,25 @@ export default function Hero({ children }) {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[calc(100svh_-_4rem)] flex-col justify-center overflow-hidden lg:min-h-[calc(100svh_-_70px)]"
+      className="relative isolate flex min-h-[calc(100svh_-_4rem)] flex-col justify-center lg:min-h-[calc(100svh_-_70px)]"
     >
-      {/* Background photograph */}
-      <img
-        src={HERO_IMAGE}
-        alt="Winding mountain road through the snow capped Himalayas"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-      />
+      {/* Background photograph — starts at the very top of the page and
+          runs up underneath the transparent navbar (65px / 71px equals
+          the header height including its 1px border at each breakpoint). */}
+      <div className="absolute -top-[65px] -z-20 left-0 h-[calc(100%_+_65px)] w-full lg:-top-[71px] lg:h-[calc(100%_+_71px)]">
+        <img
+          src={HERO_IMAGE}
+          alt="Winding mountain road through the snow capped Himalayas"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
 
-      {/* Dark scrim so the copy stays readable over the photo */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(18,26,29,0.97)_0%,rgba(18,26,29,0.9)_30%,rgba(18,26,29,0.7)_55%,rgba(18,26,29,0.35)_80%,rgba(18,26,29,0.2)_100%)]" />
-      <div className="absolute inset-0 -z-10 bg-black/15" />
+        {/* Dark scrims so the copy stays readable over the photo */}
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,26,29,0.97)_0%,rgba(18,26,29,0.9)_30%,rgba(18,26,29,0.7)_55%,rgba(18,26,29,0.35)_80%,rgba(18,26,29,0.2)_100%)]" />
+        <div className="absolute inset-0 bg-black/15" />
+        {/* Extra shade across the very top so the navbar links stay
+            readable where the photo runs behind them */}
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 to-transparent" />
+      </div>
 
       {/* Vertical rhythm scales with the viewport height so the whole
           booking bar stays above the fold on first load (short laptop

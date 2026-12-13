@@ -13,52 +13,49 @@
 import { useState } from 'react'
 import { ArrowRight, MapPin } from 'lucide-react'
 import { SectionEyebrow } from './ui'
+import { IMG } from '../images'
 
 /* ---------- editable content ---------- */
 export const DESTINATIONS = [
   {
     id: 'manali',
     name: 'Manali',
-    image: 'https://images.unsplash.com/photo-1712388430474-ace0c16051e2?auto=format&fit=crop&w=800&q=80',
+    image: IMG.manali,
   },
   {
     id: 'shimla',
     name: 'Shimla',
-    image: 'https://images.unsplash.com/photo-1638951405741-a353e70747a3?auto=format&fit=crop&w=800&q=80',
+    image: IMG.shimla,
   },
   {
     id: 'amritsar',
     name: 'Amritsar',
-    image: 'https://images.unsplash.com/photo-1757552528834-09a6e8c7c9ed?auto=format&fit=crop&w=800&q=80',
+    image: IMG.amritsar,
   },
   {
     id: 'goa',
     name: 'Goa',
-    image: 'https://images.unsplash.com/photo-1646748019039-e908f7e41282?auto=format&fit=crop&w=800&q=80',
+    image: IMG.goa,
   },
   {
     id: 'dharamshala',
     name: 'Dharamshala',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Dharamshala%2C_Himachal_Pradesh_DSC07488.jpg/1280px-Dharamshala%2C_Himachal_Pradesh_DSC07488.jpg',
+    image: IMG.dharamshala,
   },
   {
     id: 'kasol',
     name: 'Kasol',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Kasol_town_in_Kullu_District_in_Himachal_02.jpg/1280px-Kasol_town_in_Kullu_District_in_Himachal_02.jpg',
+    image: IMG.kasol,
   },
   {
     id: 'rishikesh',
     name: 'Rishikesh',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Rishikesh_%28Ganges_View%29.jpg/1280px-Rishikesh_%28Ganges_View%29.jpg',
+    image: IMG.rishikesh,
   },
   {
     id: 'udaipur',
     name: 'Udaipur',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/20191207_Lake_Pichola%2C_City_Palace%2C_Udaipur%2C_1516_7254.jpg/1280px-20191207_Lake_Pichola%2C_City_Palace%2C_Udaipur%2C_1516_7254.jpg',
+    image: IMG.udaipur,
   },
 ]
 

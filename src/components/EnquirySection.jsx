@@ -16,10 +16,10 @@ import { ArrowRight, CheckCircle2, Loader2, Mail, MessageCircle, Phone } from 'l
 import { CONTACT, whatsappLink } from '../siteConfig'
 import { PACKAGES } from './Packages'
 import { scrollToId } from './ui'
+import { IMG } from '../images'
 
 /* ---------- editable content ---------- */
-const BANNER_IMAGE =
-  'https://images.unsplash.com/photo-1727621010793-2942eb2c7de2?auto=format&fit=crop&w=1400&q=80'
+const BANNER_IMAGE = IMG.enquiryBanner
 
 const SERVICES = [
   { value: 'cab', label: 'Cab Booking' },

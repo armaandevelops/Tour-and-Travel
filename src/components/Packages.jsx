@@ -10,6 +10,7 @@
  */
 import { ArrowRight, Check } from 'lucide-react'
 import { SectionEyebrow } from './ui'
+import { IMG } from '../images'
 
 /* ---------- editable content (prices, text, images) ---------- */
 export const PACKAGES = [
@@ -19,7 +20,7 @@ export const PACKAGES = [
     duration: '4 Days / 3 Nights',
     price: '₹12,999',
     priceNote: 'per person',
-    image: 'https://images.unsplash.com/photo-1712388430474-ace0c16051e2?auto=format&fit=crop&w=800&q=80',
+    image: IMG.manali,
     highlights: ['Solang Valley & Rohtang Pass', 'Old Manali cafés & Hadimba Temple', 'Private cab + daily breakfast'],
   },
   {
@@ -28,7 +29,7 @@ export const PACKAGES = [
     duration: '3 Days / 2 Nights',
     price: '₹8,499',
     priceNote: 'per person',
-    image: 'https://images.unsplash.com/photo-1638951405741-a353e70747a3?auto=format&fit=crop&w=800&q=80',
+    image: IMG.shimlaHill,
     highlights: ['Mall Road & Ridge walk', 'Kufri day trip', 'Hotel + all transfers included'],
   },
   {
@@ -37,7 +38,7 @@ export const PACKAGES = [
     duration: '2 Days / 1 Night',
     price: '₹5,999',
     priceNote: 'per person',
-    image: 'https://images.unsplash.com/photo-1757552528834-09a6e8c7c9ed?auto=format&fit=crop&w=800&q=80',
+    image: IMG.amritsar,
     highlights: ['Golden Temple & Wagah Border', 'Jallianwala Bagh heritage walk', 'Doorstep pick-up & drop'],
   },
   {
@@ -46,7 +47,7 @@ export const PACKAGES = [
     duration: '7 Days / 6 Nights',
     price: '₹24,999',
     priceNote: 'per person',
-    image: 'https://images.unsplash.com/photo-1784240256663-f53a45989d1c?auto=format&fit=crop&w=800&q=80',
+    image: IMG.himachal,
     highlights: ['Shimla · Manali · Dharamshala', 'Sightseeing in every city', 'Dedicated driver for the full trip'],
   },
 ]

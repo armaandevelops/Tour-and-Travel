@@ -6,10 +6,10 @@
  */
 import { Car, Headphones, ShieldCheck, Smile } from 'lucide-react'
 import { SectionEyebrow } from './ui'
+import { IMG } from '../images'
 
 /* ---------- editable content ---------- */
-const PANEL_IMAGE =
-  'https://images.unsplash.com/photo-1780590099316-e7daa792e7d7?auto=format&fit=crop&w=1600&q=80'
+const PANEL_IMAGE = IMG.whyChooseUs
 
 const FEATURES = [
   { id: 'safe', label: 'Safe &\nReliable', icon: ShieldCheck },
